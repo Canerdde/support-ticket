@@ -1,0 +1,32 @@
+services:
+  database:
+    image: postgres:15
+    container_name: support-ticket-db
+    environment:
+      POSTGRES_DB: SupportTicketDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d SupportTicketDb" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  webapi:
+    container_name: support-ticket-api
+    build:
+      context: .
+      dockerfile: SupportTicket.Api/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Host=database;Database=SupportTicketDb;Username=postgres;Password=postgres
+    volumes:
+      - ./uploads:/app/wwwroot/uploads
+    ports:
+      - "5050:8080"

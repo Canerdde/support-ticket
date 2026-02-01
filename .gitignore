@@ -1,0 +1,28 @@
+# .NET Core
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.doccache
+.vs/
+
+# Node.js
+client/node_modules/
+client/dist/
+.eslintcache
+
+# Logs
+*.log
+*.txt
+build_error.txt
+api_build.log
+api_logs.txt
+
+# OS File
+Thumbs.db
+.DS_Store
+
+# User-specific
+.gemini/
+.agent/
+brain/
